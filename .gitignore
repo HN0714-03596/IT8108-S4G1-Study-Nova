@@ -1,0 +1,16 @@
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+build/
+
+# Secret
+GoogleService-Info.plist
+
+# Firebase functions
+backend/functions/node_modules/
+backend/functions/lib/
+backend/.firebase/
+backend/firebase-debug.log
+.DS_Store
