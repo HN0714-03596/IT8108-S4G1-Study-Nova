@@ -20,7 +20,49 @@
     },
   ],
   "files": [
-    { "kind": "folder", "path": "StudyNova", "target-membership": [ "StudyNova" ] },
+    {
+      "kind": "group",
+      "path": "StudyNova",
+      "children": [
+        {
+          "kind": "group",
+          "path": "App",
+          "children": [
+            { "path": "RootView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "StudyNovaApp.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "DesignSystem",
+          "children": [
+            { "path": "Components.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "DesignShowcaseView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "Theme.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "NovaLogo.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Features",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Auth",
+              "children": [
+                { "path": "WelcomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Launch",
+              "children": [
+                { "path": "BootAnimationView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            },
+          ],
+        },
+        { "path": "Assets.xcassets", "target-membership": [ "StudyNova/resources" ] },
+        { "path": "GoogleService-Info.plist", "target-membership": [ "StudyNova/resources" ] },
+      ],
+    },
     { "kind": "folder", "path": "StudyNovaTests", "target-membership": [ "StudyNovaTests" ] },
     { "kind": "folder", "path": "StudyNovaUITests", "target-membership": [ "StudyNovaUITests" ] },
     {

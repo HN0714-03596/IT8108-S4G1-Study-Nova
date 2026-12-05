@@ -1,13 +1,11 @@
-/*  
-IT8108-S4G1-Study-Nova/App/StudyNovaApp.swift
-@author Habib Ahmed 202403596
-
-Sprint (1)
-
-App's @main and start point.
-Configure Firebase once and create shared SessionStore.
-*/
-
+//
+//  StudyNovaApp.swift
+//  StudyNova
+//
+//  App entry point. Configures Firebase once, creates the shared
+//  SessionStore and hands it to every screen through the environment.
+//  Sprint 1 (project foundation)
+//
 
 import SwiftUI
 import FirebaseCore
@@ -19,13 +17,15 @@ struct StudyNovaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            DesignShowcaseView()
+            RootView()
                 .preferredColorScheme(theme.colorScheme)
                 .tint(.novaPrimary)
         }
     }
 }
 
+/// Firebase must be configured before any Firebase API is touched,
+/// so it lives in the app delegate's launch callback.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
