@@ -44,7 +44,7 @@ struct WelcomeView: View {
             .readableWidth()
             .navigationDestination(for: AuthRoute.self) { route in
                 switch route {
-                case .register: ComingSoonView(title: "Create Account")
+                case .register: RegisterFlowView()
                 case .login: ComingSoonView(title: "Log In")
                 case .forgotPassword: ComingSoonView(title: "Forgot Password")
                 }

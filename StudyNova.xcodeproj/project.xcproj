@@ -49,6 +49,7 @@
               "path": "Auth",
               "children": [
                 { "path": "WelcomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "RegisterFlowView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],
             }, {
               "kind": "group",
@@ -61,6 +62,26 @@
         },
         { "path": "Assets.xcassets", "target-membership": [ "StudyNova/resources" ] },
         { "path": "GoogleService-Info.plist", "target-membership": [ "StudyNova/resources" ] },
+        {
+          "kind": "group",
+          "path": "Models",
+          "children": [
+            { "path": "AppUser.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Services",
+          "children": [
+            { "path": "AuthService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "CloudFunctions.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Utilities",
+          "children": [
+            { "path": "Validators.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+          ],
+        },
       ],
     },
     { "kind": "folder", "path": "StudyNovaTests", "target-membership": [ "StudyNovaTests" ] },
