@@ -1,0 +1,32 @@
+//
+//  RootView.swift
+//  StudyNova
+//
+//  Decides what the user sees: the boot animation first, then either
+//  the welcome/auth flow, the guest quiz flow, or the main app.
+//  Sprint 2 (boot animation) + Sprint 4 (session routing)
+//
+
+import SwiftUI
+
+struct RootView: View {
+    @State private var bootFinished = false
+
+    var body: some View {
+        ZStack {
+            if !bootFinished {
+                BootAnimationView { bootFinished = true }
+                    .transition(.opacity)
+            } else {
+                content
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.4), value: bootFinished)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        WelcomeView()
+    }
+}
