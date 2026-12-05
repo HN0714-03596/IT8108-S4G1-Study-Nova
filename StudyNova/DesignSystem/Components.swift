@@ -215,6 +215,17 @@ struct AvatarView: View {
             .accessibilityHidden(true)
     }
 }
+struct RoleBadge: View {
+    let role: UserRole
+    var body: some View {
+        Text(role.title)
+            .font(.caption.weight(.semibold))
+            .padding(.horizontal, Spacing.s)
+            .padding(.vertical, 2)
+            .background(role.color.opacity(0.15), in: .capsule)
+            .foregroundStyle(role.color)
+    }
+}
 
 // Shows an error message as an alert.
 // Used by every view model.
