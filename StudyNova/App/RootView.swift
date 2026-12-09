@@ -10,6 +10,7 @@
 import SwiftUI
 
 struct RootView: View {
+    @Environment(SessionStore.self) private var session
     @State private var bootFinished = false
 
     var body: some View {
@@ -23,10 +24,21 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: bootFinished)
+        .animation(.easeInOut(duration: 0.3), value: session.state)
+        .task { session.start() }
     }
 
     @ViewBuilder
     private var content: some View {
-        WelcomeView()
+        switch session.state {
+        case .loading:
+            ProgressView("Loading…")
+        case .signedOut:
+            WelcomeView()
+            //temp test line
+            //ForgotPasswordView()
+        case .signedIn:
+            SignedInView()
+        }
     }
 }

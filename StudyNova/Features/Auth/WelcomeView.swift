@@ -45,23 +45,12 @@ struct WelcomeView: View {
             .navigationDestination(for: AuthRoute.self) { route in
                 switch route {
                 case .register: RegisterFlowView()
-                case .login: ComingSoonView(title: "Log In")
-                case .forgotPassword: ComingSoonView(title: "Forgot Password")
+                case .login: LoginView(path: $path)
+                case .forgotPassword: ForgotPasswordView()
                 }
             }
         }
     }
 }
 
-/// Placeholder for auth screens that arrive in a later sprint.
-/// Removed in Sprint 4 once Log In and Forgot Password exist.
-struct ComingSoonView: View {
-    let title: String
-    var body: some View {
-        ContentUnavailableView(title, systemImage: "hammer",
-                               description: Text("This screen is being built in the next sprint."))
-            .navigationTitle(title)
-    }
-}
-
-#Preview { WelcomeView() }
+#Preview { WelcomeView().environment(SessionStore()) }
