@@ -127,3 +127,15 @@ export const completeRegistration = onCall(async (req) => {
   return { ok: true };
 });
 
+export const resetPasswordWithCode = onCall(async (req) => {
+  const email = parseEmail(req.data?.email);
+  const newPassword = str(req.data?.newPassword, "Password", 128);
+  if (newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+    throw new HttpsError("invalid-argument", "Use at least 8 characters with a letter and a number.");
+  }
+  await consumeToken(req.data?.token, email, "reset");
+  const user = await auth.getUserByEmail(email);
+  await auth.updateUser(user.uid, { password: newPassword });
+  await auth.revokeRefreshTokens(user.uid);   // log out other devices
+  return { ok: true };
+});

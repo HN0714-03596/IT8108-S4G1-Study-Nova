@@ -13,11 +13,13 @@ import FirebaseCore
 @main
 struct StudyNovaApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var session = SessionStore()
     @AppStorage(AppSettings.themeKey) private var theme: AppTheme = .system
 
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environment(session)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(.novaPrimary)
         }

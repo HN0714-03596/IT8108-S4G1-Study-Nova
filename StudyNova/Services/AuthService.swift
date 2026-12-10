@@ -12,9 +12,11 @@ import FirebaseAuth
 
 /// A protocol so view models can be unit-tested with a fake service.
 protocol AuthServicing: Sendable {
+    func signIn(email: String, password: String) async throws
     func sendCode(email: String, purpose: CodePurpose) async throws
     func verifyCode(email: String, code: String, purpose: CodePurpose) async throws -> String
     func register(email: String, password: String, name: String, phone: String, token: String) async throws
+    func resetPassword(email: String, token: String, newPassword: String) async throws
     func signOut() throws
 }
 
@@ -22,6 +24,14 @@ enum CodePurpose: String, Codable { case register, reset, profile }
 
 struct AuthService: AuthServicing {
     private var auth: Auth { Auth.auth() }
+
+    func signIn(email: String, password: String) async throws {
+        do {
+            try await auth.signIn(withEmail: email.trimmed.lowercased(), password: password)
+        } catch {
+            throw Self.friendly(error)
+        }
+    }
 
     /// Asks the server to email a 6-digit code. For `.reset` the server
     /// answers "Email not found" when no account uses that address.
@@ -49,6 +59,11 @@ struct AuthService: AuthServicing {
         _ = try await CloudFunctions.call("completeRegistration", Req(name: name.trimmed, phone: phone.trimmed, token: token), as: OKResponse.self)
         // Refresh so the custom "role" claim set by the server is in the token.
         _ = try await auth.currentUser?.getIDTokenResult(forcingRefresh: true)
+    }
+
+    func resetPassword(email: String, token: String, newPassword: String) async throws {
+        struct Req: Codable { let email: String; let token: String; let newPassword: String }
+        _ = try await CloudFunctions.call("resetPasswordWithCode", Req(email: email.trimmed.lowercased(), token: token, newPassword: newPassword), as: OKResponse.self)
     }
 
     func signOut() throws { try auth.signOut() }

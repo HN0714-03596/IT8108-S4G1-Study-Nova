@@ -28,9 +28,6 @@ final class RegisterViewModel {
     var errorMessage: String?
     var fieldError: String?
     var resendCountdown = 0
-    /// Sprint 3 has no session routing yet, so the flow shows its own
-    /// confirmation. From Sprint 4 SessionStore opens the app instead.
-    var registered = false
 
     private var verificationToken = ""
     private let auth: AuthServicing
@@ -69,7 +66,7 @@ final class RegisterViewModel {
                     return
                 }
                 try await auth.register(email: email, password: password, name: name, phone: phone, token: verificationToken)
-                registered = true
+                // SessionStore notices the new user and RootView shows Home.
             }
         } catch {
             if step == .code { code = "" ; fieldError = error.localizedDescription }
@@ -106,22 +103,6 @@ struct RegisterFlowView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        if vm.registered {
-            ContentUnavailableView {
-                Label("Account created", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(Color.novaSuccess)
-            } description: {
-                Text("Welcome to Study Nova, \(vm.name). You joined as \(vm.detectedRole.title).")
-            } actions: {
-                Button("Done") { dismiss() }.buttonStyle(.glassProminent)
-            }
-            .navigationBarBackButtonHidden()
-        } else {
-            form
-        }
-    }
-
-    private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 ProgressView(value: Double(vm.step.rawValue + 1), total: Double(RegisterViewModel.Step.allCases.count))

@@ -7,3 +7,5 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 10 });
 
 // Sprint 3: registration with an emailed code
 export { sendEmailCode, verifyEmailCode, completeRegistration } from "./auth";
+// Sprint 4: forgot password
+export { resetPasswordWithCode } from "./auth";
