@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Study Nova Firestore security rules.
+// Principle: users read/write only their own data; anything that needs to
+// be trusted (roles, group membership, codes, live quiz scores, generated
+// material) is written by Cloud Functions, which bypass these rules.
+// Sprint 5 (backend structure)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function isMember(groupId) {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
+    }
+    function isOwner(groupId) {
+      return signedIn() && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerId == request.auth.uid;
+    }
+
+    // Private profile. Created by completeRegistration; the app may only
+    // update the login streak itself (role can never be changed here).
+    match /users/{uid} {
+      allow read: if isSelf(uid);
+      allow update: if isSelf(uid) && onlyChanges(['streak', 'lastActiveDay']);
+
+      match /materials/{id} {
+        allow read, delete: if isSelf(uid);
+        allow create: if isSelf(uid) && request.resource.data.ownerId == uid;
+        allow update: if isSelf(uid) && onlyChanges(['name', 'course']);
+      }
+      match /generated/{id} {
+        allow read, delete: if isSelf(uid);
+        allow update: if isSelf(uid) && onlyChanges(['knownCardIds', 'title']);
+      }
+      match /chats/{chatId} {
+        allow read: if isSelf(uid);
+        allow update: if isSelf(uid) && onlyChanges(['title']);
+        match /messages/{messageId} { allow read: if isSelf(uid); }
+      }
+      match /attempts/{id} {
+        allow read: if isSelf(uid);
+        allow create: if isSelf(uid)
+          && request.resource.data.correct is int
+          && request.resource.data.correct <= request.resource.data.total;
+      }
+    }
+
+    // Name, role and trophies only, so classmates can view each other.
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+    }
+
+    match /groups/{groupId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid && onlyChanges(['name', 'details']);
+
+      match /members/{memberId} { allow read: if isMember(groupId); }
+      match /materials/{id} {
+        allow read: if isMember(groupId);
+        allow create: if isOwner(groupId);
+        allow delete: if isOwner(groupId);
+      }
+      match /shared/{id} { allow read: if isMember(groupId); }
+    }
+
+    // Live quizzes: readable by anyone signed in (including guests) who
+    // knows the session id, which they only get by entering the code.
+    match /liveSessions/{sessionId} {
+      allow read: if signedIn();
+      match /players/{playerId} { allow read: if signedIn(); }
+      match /private/{doc} { allow read, write: if false; }
+    }
+
+    match /feedback/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    // emailCodes, verifiedTokens, groupCodes, liveCodes, mail: server only.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
