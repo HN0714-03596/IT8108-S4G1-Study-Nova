@@ -46,8 +46,18 @@
           "children": [
             {
               "kind": "group",
+              "path": "Materials",
+              "children": [
+                { "path": "ManageFilesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "MaterialPreviewView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "UploadView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
               "path": "Auth",
               "children": [
+                { "path": "ForgotPasswordView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "LoginView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "WelcomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "RegisterFlowView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],
@@ -56,6 +66,14 @@
               "path": "Launch",
               "children": [
                 { "path": "BootAnimationView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Home ",
+              "children": [
+                { "path": "SignedInView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "MainTabView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "HomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],
             },
           ],
@@ -66,12 +84,17 @@
           "kind": "group",
           "path": "Models",
           "children": [
+            { "path": "SocialModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "StudyModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AppUser.swift", "target-membership": [ "StudyNova/compile-sources" ] },
           ],
         }, {
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "FirestoreService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "SessionStore.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AuthService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "CloudFunctions.swift", "target-membership": [ "StudyNova/compile-sources" ] },
           ],
