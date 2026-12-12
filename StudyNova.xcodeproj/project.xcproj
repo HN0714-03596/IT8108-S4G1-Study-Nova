@@ -48,6 +48,7 @@
               "kind": "group",
               "path": "Materials",
               "children": [
+                { "path": "GenerateView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "ManageFilesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "MaterialPreviewView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "UploadView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -92,6 +93,7 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "FirestoreService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SessionStore.swift", "target-membership": [ "StudyNova/compile-sources" ] },
