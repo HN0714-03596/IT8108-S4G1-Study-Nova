@@ -12,7 +12,6 @@
 import SwiftUI
 import FirebaseFirestore
 
-
 enum HomeRoute: Hashable {
     case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated
 }
@@ -78,6 +77,9 @@ struct HomeView: View {
             .toolbarTitleDisplayMode(.inline)
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
+                case .upload: UploadView()
+                case .material(let m): MaterialPreviewView(material: m)
+                case .allMaterials: ManageFilesView()
                 default: EmptyView()   // screens added in later sprints
                 }
             }
@@ -106,6 +108,9 @@ struct HomeView: View {
 
     private var quickActions: some View {
         HStack(spacing: Spacing.m) {
+            QuickActionCard(title: "Upload File", subtitle: "PDF, slides, docs", icon: "arrow.up.doc.fill", color: .novaPrimary) {
+                path.append(.upload)
+            }
         }
     }
 
