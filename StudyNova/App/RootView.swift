@@ -38,7 +38,7 @@ struct RootView: View {
             //temp test line
             //ForgotPasswordView()
         case .signedIn:
-            SignedInView()
+            MainTabView()
         }
     }
 }

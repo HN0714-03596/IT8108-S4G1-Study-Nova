@@ -1,0 +1,31 @@
+//
+//  MainTabView.swift
+//  StudyNova
+//
+//  App navigation for signed-in users. Uses the iOS 18+ Tab API with
+//  .sidebarAdaptable: a tab bar on iPhone and a sidebar on iPad (the
+//  HIG-recommended pattern for apps that run on both).
+//  Tabs: Home, Groups, AI Chat, Quizzes, Profile.
+//  Sprint 6 (home + navigation); each later sprint adds its tab.
+//
+
+import SwiftUI
+
+enum AppTab: Hashable { case home, groups, chat, quizzes, profile }
+
+struct MainTabView: View {
+    @State private var selection: AppTab = .home
+
+    var body: some View {
+        TabView(selection: $selection) {
+            Tab("Home", systemImage: "house.fill", value: AppTab.home) {
+                HomeView(selectedTab: $selection)
+            }
+            // Simple account screen until the full Profile arrives in Sprint 16.
+            Tab("Account", systemImage: "person.crop.circle.fill", value: AppTab.profile) {
+                SignedInView()
+            }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+    }
+}
