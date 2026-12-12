@@ -9,3 +9,5 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 10 });
 export { sendEmailCode, verifyEmailCode, completeRegistration } from "./auth";
 // Sprint 4: forgot password
 export { resetPasswordWithCode } from "./auth";
+// Sprint 8: AI generation (Claude)
+export { generateStudyMaterial } from "./ai";
