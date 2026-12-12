@@ -10,7 +10,7 @@
 //
 
 import SwiftUI
-import FirebaseFirestore
+internal import FirebaseFirestoreInternal
 
 enum HomeRoute: Hashable {
     case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated
@@ -80,6 +80,7 @@ struct HomeView: View {
                 case .upload: UploadView()
                 case .material(let m): MaterialPreviewView(material: m)
                 case .allMaterials: ManageFilesView()
+                case .generate(let ids): GenerateView(preselected: Set(ids))
                 default: EmptyView()   // screens added in later sprints
                 }
             }
@@ -110,6 +111,9 @@ struct HomeView: View {
         HStack(spacing: Spacing.m) {
             QuickActionCard(title: "Upload File", subtitle: "PDF, slides, docs", icon: "arrow.up.doc.fill", color: .novaPrimary) {
                 path.append(.upload)
+            }
+            QuickActionCard(title: "Generate", subtitle: "Summaries & quizzes", icon: "wand.and.stars", color: .novaAccent) {
+                path.append(.generate([]))
             }
         }
     }

@@ -134,8 +134,11 @@ struct UploadView: View {
         .navigationTitle("Upload Files")
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: Spacing.m) {
-                PrimaryButton(title: "Save", systemImage: "arrow.up.circle", isLoading: vm.isUploading) {
+                SecondaryButton(title: "Save") {
                     Task { if await vm.uploadAll() { dismiss() } }
+                }
+                PrimaryButton(title: "Generate", systemImage: "wand.and.stars", isLoading: vm.isUploading) {
+                    Task { if await vm.uploadAll() { goGenerate = true } }
                 }
             }
             .disabled(vm.picked.isEmpty || vm.isUploading)
@@ -148,6 +151,9 @@ struct UploadView: View {
         }
         .onChange(of: photoItems) { _, items in
             Task { await vm.add(photos: items); photoItems = [] }
+        }
+        .navigationDestination(isPresented: $goGenerate) {
+            GenerateView(preselected: Set(vm.uploadedIds))
         }
         .errorAlert($vm.errorMessage)
     }

@@ -26,6 +26,13 @@ struct MaterialPreviewView: View {
         }
         .navigationTitle(material.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            NavigationLink {
+                GenerateView(preselected: [material.id ?? ""])
+            } label: {
+                Label("Generate", systemImage: "wand.and.stars")
+            }
+        }
         .task { await download() }
         .errorAlert($errorMessage)
     }
