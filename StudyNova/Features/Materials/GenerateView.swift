@@ -12,6 +12,8 @@
 //
 
 import SwiftUI
+internal import FirebaseFirestoreInternal
+import FirebaseFirestore
 
 @MainActor
 @Observable
