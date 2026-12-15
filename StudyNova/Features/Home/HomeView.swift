@@ -80,9 +80,7 @@ struct HomeView: View {
                 case .upload: UploadView()
                 case .material(let m): MaterialPreviewView(material: m)
                 case .allMaterials: ManageFilesView()
-                    //sprint 9 bug fix
-//                case .generate(let ids): GenerateView(preselected: Set(ids))
-                case .generated(let item): GeneratedMaterialView(item: item)
+                case .generate(let ids): GenerateView(preselected: Set(ids))
                 default: EmptyView()   // screens added in later sprints
                 }
             }
@@ -150,19 +148,10 @@ struct HomeView: View {
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Spacing.m) {
-                        
-//                        ForEach(vm.generated.prefix(10)) { item in
-//                            // Opening a generated item arrives in Sprint 9.
-//                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
-//                        }
-                        //sprint 9 bug fix
                         ForEach(vm.generated.prefix(10)) { item in
-                            Button { path.append(.generated(item)) } label: {
-                                FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
-                            }
-                            .buttonStyle(.plain)
+                            // Opening a generated item arrives in Sprint 9.
+                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
                         }
-                        
                     }
                 }
             }
