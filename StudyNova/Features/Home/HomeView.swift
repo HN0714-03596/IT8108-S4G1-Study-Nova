@@ -10,6 +10,7 @@
 //
 
 import SwiftUI
+internal import FirebaseFirestoreInternal
 
 enum HomeRoute: Hashable {
     case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated
@@ -79,9 +80,10 @@ struct HomeView: View {
                 case .upload: UploadView()
                 case .material(let m): MaterialPreviewView(material: m)
                 case .allMaterials: ManageFilesView()
-                case .generate(let ids): GenerateView(preselected: Set(ids))
+                    //sprint 9 bug fix
+//                case .generate(let ids): GenerateView(preselected: Set(ids))
                 case .generated(let item): GeneratedMaterialView(item: item)
-                case .allGenerated: GeneratedListView(items: vm.generated)
+                default: EmptyView()   // screens added in later sprints
                 }
             }
             .task { await vm.listen() }
@@ -142,20 +144,25 @@ struct HomeView: View {
 
     private var generatedSection: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            SectionHeader(title: "Generated Materials", actionTitle: vm.generated.isEmpty ? nil : "See all") {
-                path.append(.allGenerated)
-            }
+            SectionHeader(title: "Generated Materials")
             if vm.generated.isEmpty {
                 EmptyRow(text: "Generate a summary, flashcards or a quiz from your files.", icon: "sparkles")
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Spacing.m) {
+                        
+//                        ForEach(vm.generated.prefix(10)) { item in
+//                            // Opening a generated item arrives in Sprint 9.
+//                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
+//                        }
+                        //sprint 9 bug fix
                         ForEach(vm.generated.prefix(10)) { item in
                             Button { path.append(.generated(item)) } label: {
                                 FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
                             }
                             .buttonStyle(.plain)
                         }
+                        
                     }
                 }
             }
