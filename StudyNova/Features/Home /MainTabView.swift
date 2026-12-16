@@ -21,6 +21,9 @@ struct MainTabView: View {
             Tab("Home", systemImage: "house.fill", value: AppTab.home) {
                 HomeView(selectedTab: $selection)
             }
+            Tab("AI Chat", systemImage: "sparkles", value: AppTab.chat) {
+                ChatListView()
+            }
             // Simple account screen until the full Profile arrives in Sprint 16.
             Tab("Account", systemImage: "person.crop.circle.fill", value: AppTab.profile) {
                 SignedInView()

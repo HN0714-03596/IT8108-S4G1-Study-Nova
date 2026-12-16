@@ -46,6 +46,27 @@
           "children": [
             {
               "kind": "group",
+<<<<<<< Updated upstream
+=======
+              "path": "Chat",
+              "children": [
+                { "path": "ChatListView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "ChatView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Materials",
+              "children": [
+                { "path": "FlashcardsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "GeneratedMaterialView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "GenerateView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "ManageFilesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "MaterialPreviewView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "UploadView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+>>>>>>> Stashed changes
               "path": "Auth",
               "children": [
                 { "path": "ForgotPasswordView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -84,6 +105,12 @@
           "kind": "group",
           "path": "Services",
           "children": [
+<<<<<<< Updated upstream
+=======
+            { "path": "ProfileService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+>>>>>>> Stashed changes
             { "path": "FirestoreService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SessionStore.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AuthService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
