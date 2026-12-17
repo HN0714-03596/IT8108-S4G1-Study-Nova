@@ -55,6 +55,10 @@
               "kind": "group",
               "path": "Materials",
               "children": [
+                { "path": "FlashcardsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "GeneratedMaterialView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              "path": "Materials",
+              "children": [
                 { "path": "GenerateView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "ManageFilesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "MaterialPreviewView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -79,7 +83,7 @@
               "kind": "group",
               "path": "Home ",
               "children": [
-                { "path": "MainTabView 2.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "MainTabView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "SignedInView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "HomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],
@@ -100,8 +104,11 @@
           "kind": "group",
           "path": "Services",
           "children": [
-            { "path": "AIService 2.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "ProfileService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "ProfileService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "FirestoreService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SessionStore.swift", "target-membership": [ "StudyNova/compile-sources" ] },

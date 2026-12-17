@@ -15,6 +15,7 @@ import SwiftUI
 internal import FirebaseFirestoreInternal
 import FirebaseFirestore
 
+
 @MainActor
 @Observable
 final class GenerateViewModel {
@@ -141,12 +142,7 @@ struct GenerateView: View {
             }
         }
         .task { await vm.listen() }
-        // The study screens arrive in Sprint 9; for now confirm it was saved.
-        .alert("Created!", isPresented: Binding(get: { vm.result != nil }, set: { if !$0 { vm.result = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("\(vm.result?.title ?? "Your material") was saved to Generated Materials on Home.")
-        }
+        .navigationDestination(item: $vm.result) { GeneratedMaterialView(item: $0) }
         .errorAlert($vm.errorMessage)
     }
 }
