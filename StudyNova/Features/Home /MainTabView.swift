@@ -15,11 +15,15 @@ enum AppTab: Hashable { case home, groups, chat, quizzes, profile }
 
 struct MainTabView: View {
     @State private var selection: AppTab = .home
+    @State private var pendingGroupCode: String?
 
     var body: some View {
         TabView(selection: $selection) {
             Tab("Home", systemImage: "house.fill", value: AppTab.home) {
                 HomeView(selectedTab: $selection)
+            }
+            Tab("Groups", systemImage: "person.3.fill", value: AppTab.groups) {
+                GroupsView(pendingCode: $pendingGroupCode)
             }
             Tab("AI Chat", systemImage: "sparkles", value: AppTab.chat) {
                 ChatListView()

@@ -29,6 +29,7 @@ final class HomeViewModel {
         await withTaskGroup(of: Void.self) { group in
             group.addTask { await self.listenMaterials() }
             group.addTask { await self.listenGenerated() }
+            group.addTask { await self.listenGroups() }
         }
     }
 
@@ -44,6 +45,12 @@ final class HomeViewModel {
         do {
             let query = FS.generated(try FS.uid).order(by: "createdAt", descending: true)
             for try await items in FS.listen(query, as: GeneratedMaterial.self) { generated = items }
+        } catch { errorMessage = error.localizedDescription }
+    }
+    private func listenGroups() async {
+        do {
+            let query = FS.groups.whereField("memberIds", arrayContains: try FS.uid)
+            for try await items in FS.listen(query, as: StudyGroup.self) { groups = items }
         } catch { errorMessage = error.localizedDescription }
     }
 }
@@ -67,6 +74,7 @@ struct HomeView: View {
                     quickActions
                     uploadedSection
                     generatedSection
+                    groupsSection
                 }
                 .padding(Spacing.m)
                 .frame(maxWidth: 900)
@@ -80,10 +88,9 @@ struct HomeView: View {
                 case .upload: UploadView()
                 case .material(let m): MaterialPreviewView(material: m)
                 case .allMaterials: ManageFilesView()
-                    //sprint 9 bug fix
-//                case .generate(let ids): GenerateView(preselected: Set(ids))
+                case .generate(let ids): GenerateView(preselected: Set(ids))
                 case .generated(let item): GeneratedMaterialView(item: item)
-                default: EmptyView()   // screens added in later sprints
+                case .allGenerated: GeneratedListView(items: vm.generated)
                 }
             }
             .task { await vm.listen() }
@@ -144,25 +151,20 @@ struct HomeView: View {
 
     private var generatedSection: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
-            SectionHeader(title: "Generated Materials")
+            SectionHeader(title: "Generated Materials", actionTitle: vm.generated.isEmpty ? nil : "See all") {
+                path.append(.allGenerated)
+            }
             if vm.generated.isEmpty {
                 EmptyRow(text: "Generate a summary, flashcards or a quiz from your files.", icon: "sparkles")
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Spacing.m) {
-                        
-//                        ForEach(vm.generated.prefix(10)) { item in
-//                            // Opening a generated item arrives in Sprint 9.
-//                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
-//                        }
-                        //sprint 9 bug fix
                         ForEach(vm.generated.prefix(10)) { item in
                             Button { path.append(.generated(item)) } label: {
                                 FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
                             }
                             .buttonStyle(.plain)
                         }
-                        
                     }
                 }
             }
