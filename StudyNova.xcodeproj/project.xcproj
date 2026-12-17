@@ -46,6 +46,13 @@
           "children": [
             {
               "kind": "group",
+              "path": "Groups",
+              "children": [
+                { "path": "CreateGroupView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "GroupsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
               "path": "Chat",
               "children": [
                 { "path": "ChatListView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -102,6 +109,7 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "GroupService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "ProfileService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "MaterialService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
