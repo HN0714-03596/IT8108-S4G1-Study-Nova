@@ -19,11 +19,39 @@ struct GenerateRequest: Codable {
     var title: String?
 }
 
+<<<<<<< HEAD
+
+
 struct GenerateResponse: Codable { var id: String }
 
+struct ChatRequest: Codable {
+    var chatId: String?
+    var message: String
+    var materialIds: [String]
+}
+
+struct ChatResponse: Codable {
+    var chatId: String
+    var reply: String
+    var title: String
+}
+
+=======
+struct GenerateResponse: Codable { var id: String }
+
+>>>>>>> origin/main
 struct AIService {
     /// Returns the id of the new users/{uid}/generated document.
     func generate(_ request: GenerateRequest) async throws -> String {
         try await CloudFunctions.call("generateStudyMaterial", request, as: GenerateResponse.self, timeout: 300).id
     }
+<<<<<<< HEAD
+    func chat(_ request: ChatRequest) async throws -> ChatResponse {
+        try await CloudFunctions.call("chatWithAssistant", request, as: ChatResponse.self, timeout: 120)
+    }
 }
+
+
+=======
+}
+>>>>>>> origin/main

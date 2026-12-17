@@ -224,3 +224,92 @@ export const generateStudyMaterial = onCall(
 // Callable: chatWithAssistant
 // ---------------------------------------------------------------------------
 
+<<<<<<< HEAD
+const CHAT_SYSTEM = `You are Study Nova AI, a friendly tutor inside a study app for university students.
+When the student has attached course files, answer from those files first and say which file the answer comes from.
+If the files don't contain the answer, say so briefly, then answer from general knowledge and make clear it isn't from their material.
+Keep answers short and clear: a few sentences or a short bulleted list. Use Markdown for **bold** and lists.
+Help the student learn: explain the idea, give a small example, and offer a follow-up (like a quick question to test them).
+Do not write the student's graded assignments for them; guide them instead.`;
+
+export const chatWithAssistant = onCall(
+  { secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 120, memory: "1GiB" },
+  async (req) => {
+    const uid = requireAuth(req);
+    const message = str(req.data?.message, "Message", 4000);
+    const materialIds: string[] = Array.isArray(req.data?.materialIds) ? req.data.materialIds.slice(0, 5) : [];
+    let chatId: string | undefined = typeof req.data?.chatId === "string" ? req.data.chatId : undefined;
+
+    const chats = db.collection(`users/${uid}/chats`);
+    const chatRef = chatId ? chats.doc(chatId) : chats.doc();
+    chatId = chatRef.id;
+
+    const chatSnap = await chatRef.get();
+    const attached: string[] = materialIds.length ? materialIds : (chatSnap.get("materialIds") ?? []);
+
+    // Previous turns (last 20) so the assistant remembers the conversation.
+    const history = chatSnap.exists
+      ? (await chatRef.collection("messages").orderBy("createdAt", "desc").limit(20).get()).docs.reverse()
+      : [];
+    const messages: Anthropic.Beta.BetaMessageParam[] = history.map((d) => ({
+      role: d.get("role") as "user" | "assistant",
+      content: d.get("text") as string,
+    }));
+
+    // Attached files go in the newest user turn, marked for prompt caching
+    // so follow-up questions about the same files are faster and cheaper.
+    const content: Block[] = [];
+    if (attached.length) {
+      const { blocks } = await materialBlocks(uid, attached);
+      content.push(...blocks);
+      const last = content[content.length - 1] as any;
+      last.cache_control = { type: "ephemeral" };
+    }
+    content.push({ type: "text", text: message });
+    messages.push({ role: "user", content });
+
+    let reply = "";
+    try {
+      const client = new Anthropic({ apiKey: ANTHROPIC_API_KEY.value() });
+      const stream = client.beta.messages.stream({
+        model: MODEL,
+        max_tokens: 16000,
+        system: CHAT_SYSTEM,
+        output_config: { effort: "low" },
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        messages,
+      } as any);
+      const response = await stream.finalMessage();
+      if (response.stop_reason === "refusal") {
+        reply = "Sorry, I can't help with that one. Try asking about your course material.";
+      } else {
+        reply = response.content.filter((b) => b.type === "text").map((b: any) => b.text).join("\n").trim();
+      }
+    } catch (error) {
+      friendlyAIError(error);
+    }
+
+    const title = chatSnap.get("title") ?? (message.length > 40 ? `${message.slice(0, 40)}…` : message);
+    const batch = db.batch();
+    batch.set(chatRef, {
+      title, materialIds: attached,
+      lastMessage: reply.slice(0, 140),
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    const now = Date.now();
+    batch.set(chatRef.collection("messages").doc(), { role: "user", text: message, createdAt: new Date(now) });
+    batch.set(chatRef.collection("messages").doc(), { role: "assistant", text: reply, createdAt: new Date(now + 1) });
+    await batch.commit();
+
+    return { chatId, reply, title };
+  });
+
+export const deleteChat = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const chatId = str(req.data?.chatId, "Chat", 100);
+  await db.recursiveDelete(db.doc(`users/${uid}/chats/${chatId}`));
+  return { ok: true };
+});
+=======
+>>>>>>> origin/main
