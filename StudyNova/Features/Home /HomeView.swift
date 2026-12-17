@@ -10,8 +10,7 @@
 //
 
 import SwiftUI
-import FirebaseFirestore
-
+internal import FirebaseFirestoreInternal
 
 enum HomeRoute: Hashable {
     case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated
@@ -78,6 +77,12 @@ struct HomeView: View {
             .toolbarTitleDisplayMode(.inline)
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
+                case .upload: UploadView()
+                case .material(let m): MaterialPreviewView(material: m)
+                case .allMaterials: ManageFilesView()
+                    //sprint 9 bug fix
+//                case .generate(let ids): GenerateView(preselected: Set(ids))
+                case .generated(let item): GeneratedMaterialView(item: item)
                 default: EmptyView()   // screens added in later sprints
                 }
             }
@@ -106,6 +111,12 @@ struct HomeView: View {
 
     private var quickActions: some View {
         HStack(spacing: Spacing.m) {
+            QuickActionCard(title: "Upload File", subtitle: "PDF, slides, docs", icon: "arrow.up.doc.fill", color: .novaPrimary) {
+                path.append(.upload)
+            }
+            QuickActionCard(title: "Generate", subtitle: "Summaries & quizzes", icon: "wand.and.stars", color: .novaAccent) {
+                path.append(.generate([]))
+            }
         }
     }
 
@@ -139,10 +150,19 @@ struct HomeView: View {
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: Spacing.m) {
+                        
+//                        ForEach(vm.generated.prefix(10)) { item in
+//                            // Opening a generated item arrives in Sprint 9.
+//                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
+//                        }
+                        //sprint 9 bug fix
                         ForEach(vm.generated.prefix(10)) { item in
-                            // Opening a generated item arrives in Sprint 9.
-                            FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
+                            Button { path.append(.generated(item)) } label: {
+                                FileTile(name: item.title, icon: item.type.icon, color: item.type.color, detail: item.type.title)
+                            }
+                            .buttonStyle(.plain)
                         }
+                        
                     }
                 }
             }

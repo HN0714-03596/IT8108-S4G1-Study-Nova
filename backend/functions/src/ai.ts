@@ -224,6 +224,7 @@ export const generateStudyMaterial = onCall(
 // Callable: chatWithAssistant
 // ---------------------------------------------------------------------------
 
+<<<<<<< HEAD
 const CHAT_SYSTEM = `You are Study Nova AI, a friendly tutor inside a study app for university students.
 When the student has attached course files, answer from those files first and say which file the answer comes from.
 If the files don't contain the answer, say so briefly, then answer from general knowledge and make clear it isn't from their material.
@@ -310,3 +311,5 @@ export const deleteChat = onCall(async (req) => {
   await db.recursiveDelete(db.doc(`users/${uid}/chats/${chatId}`));
   return { ok: true };
 });
+=======
+>>>>>>> origin/main

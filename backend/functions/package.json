@@ -9,6 +9,9 @@
     "deploy": "firebase deploy --only functions"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
     "firebase-admin": "latest",
     "firebase-functions": "latest"
   },
