@@ -88,6 +88,9 @@ struct GroupCodeCard: View {
     var body: some View {
         VStack(spacing: Spacing.l) {
             Text("\(group.courseCode) \(group.name)").font(.title2.bold()).multilineTextAlignment(.center)
+            QRCodeView(text: group.joinURL.absoluteString)
+                .frame(width: 220, height: 220)
+                .accessibilityLabel("QR code to join \(group.name)")
             VStack(spacing: Spacing.xs) {
                 Text("Group code").font(.subheadline).foregroundStyle(.secondary)
                 Text(group.code.map(String.init).joined(separator: " "))

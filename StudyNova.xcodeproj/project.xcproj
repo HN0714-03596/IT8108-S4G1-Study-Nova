@@ -48,6 +48,9 @@
               "kind": "group",
               "path": "Groups",
               "children": [
+                { "path": "GroupDetailView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "MembersView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "QRCode.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "CreateGroupView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "GroupsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],

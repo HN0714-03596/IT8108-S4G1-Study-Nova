@@ -14,6 +14,7 @@ import SwiftUI
 enum AppTab: Hashable { case home, groups, chat, quizzes, profile }
 
 struct MainTabView: View {
+    @Environment(SessionStore.self) private var session
     @State private var selection: AppTab = .home
     @State private var pendingGroupCode: String?
 
@@ -34,5 +35,14 @@ struct MainTabView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        // studynova://join?code=123456 from a scanned group QR code
+        .onOpenURL { url in
+            guard url.scheme == "studynova",
+                  let code = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                    .queryItems?.first(where: { $0.name == "code" })?.value else { return }
+            pendingGroupCode = code
+            selection = .groups
+        }
     }
 }
+
