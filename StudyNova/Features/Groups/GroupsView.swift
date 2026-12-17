@@ -74,6 +74,12 @@ struct GroupsView: View {
                             }
                             .buttonStyle(.borderedProminent)
                             .disabled(!Validators.isSixDigitCode(vm.joinCode) || vm.isJoining)
+
+                            Button { showScanner = true } label: {
+                                Label("Scan QR", systemImage: "qrcode.viewfinder")
+                                    .frame(maxWidth: .infinity, minHeight: 36)
+                            }
+                            .buttonStyle(.bordered)
                         }
                     }
                     .padding(.vertical, Spacing.s)
@@ -112,7 +118,7 @@ struct GroupsView: View {
             }
         } detail: {
             if let selectedGroupId {
-                NavigationStack { GroupSummaryView(groupId: selectedGroupId) }
+                NavigationStack { GroupDetailView(groupId: selectedGroupId) }
                     .id(selectedGroupId)
             } else {
                 ContentUnavailableView("Select a group", systemImage: "person.3",
@@ -124,6 +130,12 @@ struct GroupsView: View {
         .onChange(of: pendingCode, initial: true) { _, code in
             // Arrived from a scanned QR deep link: join straight away.
             if let code { pendingCode = nil; Task { await vm.join(code) } }
+        }
+        .sheet(isPresented: $showScanner) {
+            QRScannerSheet { code in
+                showScanner = false
+                Task { await vm.join(code) }
+            }
         }
         .sheet(isPresented: $showCreate) {
             CreateGroupView { newId in selectedGroupId = newId }
@@ -148,45 +160,5 @@ struct GroupListRow: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// Sprint 11 group page: the group's details, members count and (for the
-/// owner) its join code. Replaced by GroupDetailView in Sprint 12.
-struct GroupSummaryView: View {
-    let groupId: String
-    @Environment(SessionStore.self) private var session
-    @State private var group: StudyGroup?
-    @State private var errorMessage: String?
-
-    var body: some View {
-        ScrollView {
-            if let group {
-                VStack(alignment: .leading, spacing: Spacing.l) {
-                    NovaCard {
-                        VStack(alignment: .leading, spacing: Spacing.s) {
-                            Text(group.courseCode).font(.caption.weight(.semibold)).foregroundStyle(Color.novaPrimary)
-                            Text(group.name).font(.title2.bold())
-                            if !group.details.isEmpty { Text(group.details).foregroundStyle(.secondary) }
-                            Label("\(group.ownerName) · \(group.memberCount) members", systemImage: "person.2")
-                                .font(.subheadline)
-                        }
-                    }
-                    if group.ownerId == session.uid {
-                        GroupCodeCard(group: group)
-                    }
-                }
-                .padding(Spacing.l)
-            } else {
-                ProgressView().padding(Spacing.xl)
-            }
-        }
-        .navigationTitle(group?.name ?? "Group")
-        .navigationBarTitleDisplayMode(.inline)
-        .task {
-            do { for try await value in GroupService().groupStream(groupId) { group = value } }
-            catch { errorMessage = error.localizedDescription }
-        }
-        .errorAlert($errorMessage)
     }
 }
