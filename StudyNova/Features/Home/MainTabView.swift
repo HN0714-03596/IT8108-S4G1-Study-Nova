@@ -29,6 +29,9 @@ struct MainTabView: View {
             Tab("AI Chat", systemImage: "sparkles", value: AppTab.chat) {
                 ChatListView()
             }
+            Tab("Quizzes", systemImage: "checklist", value: AppTab.quizzes) {
+                QuizzesView()
+            }
             // Simple account screen until the full Profile arrives in Sprint 16.
             Tab("Account", systemImage: "person.crop.circle.fill", value: AppTab.profile) {
                 SignedInView()
@@ -45,4 +48,3 @@ struct MainTabView: View {
         }
     }
 }
-

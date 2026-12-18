@@ -9,6 +9,10 @@
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
 			<string>online.StudyNova</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>studynova</string>
+			</array>
 		</dict>
 	</array>
 </dict>
