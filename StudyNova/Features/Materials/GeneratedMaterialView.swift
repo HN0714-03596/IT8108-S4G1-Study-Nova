@@ -18,7 +18,7 @@ struct GeneratedMaterialView: View {
         switch item.type {
         case .summary: SummaryView(item: item)
         case .flashcards: FlashcardsView(item: item)
-        case .quiz: QuizQuestionsPreview(item: item)
+        case .quiz: QuizSetupView(quiz: item)
         }
     }
 }
@@ -102,28 +102,5 @@ struct GeneratedListView: View {
         .overlay {
             if filtered.isEmpty { ContentUnavailableView("Nothing here yet", systemImage: "sparkles") }
         }
-    }
-}
-
-/// Sprint 9-12: quizzes can be generated but not taken yet, so this lists
-/// the questions with the correct answer. Replaced by QuizSetupView in Sprint 13.
-struct QuizQuestionsPreview: View {
-    let item: GeneratedMaterial
-    var body: some View {
-        List {
-            ForEach(Array((item.questions ?? []).enumerated()), id: \.offset) { index, q in
-                Section("Question \(index + 1)") {
-                    Text(q.prompt).font(.headline)
-                    ForEach(Array(q.options.enumerated()), id: \.offset) { i, option in
-                        Label(option, systemImage: i == q.correctIndex ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(i == q.correctIndex ? Color.novaSuccess : .primary)
-                    }
-                    if !q.explanation.isEmpty {
-                        Text(q.explanation).font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
-            }
-        }
-        .navigationTitle(item.title)
     }
 }
