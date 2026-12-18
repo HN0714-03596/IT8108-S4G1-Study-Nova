@@ -24,6 +24,7 @@
       "kind": "group",
       "path": "StudyNova",
       "children": [
+        { "path": "Info.plist" },
         {
           "kind": "group",
           "path": "App",
@@ -182,7 +183,10 @@
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
+        "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "StudyNova/Info.plist",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Study Nova uses the camera to scan group and quiz QR codes.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
