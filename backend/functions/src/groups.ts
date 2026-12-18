@@ -60,6 +60,26 @@ async function removeFromGroup(groupId: string, memberId: string) {
   });
 }
 
+export const leaveGroup = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const groupId = str(req.data?.groupId, "Group", 100);
+  const group = await db.doc(`groups/${groupId}`).get();
+  if (group.get("ownerId") === uid) throw new HttpsError("failed-precondition", "Owners can't leave. Delete the group instead.");
+  await removeFromGroup(groupId, uid);
+  return { ok: true };
+});
+
+export const removeMember = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const groupId = str(req.data?.groupId, "Group", 100);
+  const memberId = str(req.data?.memberId, "Member", 100);
+  const group = await db.doc(`groups/${groupId}`).get();
+  if (group.get("ownerId") !== uid) throw new HttpsError("permission-denied", "Only the group owner can remove members.");
+  if (memberId === uid) throw new HttpsError("failed-precondition", "You can't remove yourself.");
+  await removeFromGroup(groupId, memberId);
+  return { ok: true };
+});
+
 export async function deleteGroupData(groupId: string) {
   const ref = db.doc(`groups/${groupId}`);
   const code = (await ref.get()).get("code");
@@ -67,3 +87,32 @@ export async function deleteGroupData(groupId: string) {
   await bucket().deleteFiles({ prefix: `groups/${groupId}/` });
   await db.recursiveDelete(ref);
 }
+
+export const deleteGroup = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const groupId = str(req.data?.groupId, "Group", 100);
+  const group = await db.doc(`groups/${groupId}`).get();
+  if (group.get("ownerId") !== uid) throw new HttpsError("permission-denied", "Only the group owner can delete it.");
+  await deleteGroupData(groupId);
+  return { ok: true };
+});
+
+/** Faculty shares a generated summary / flashcards / quiz with a group for a given week. */
+export const shareGenerated = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const groupId = str(req.data?.groupId, "Group", 100);
+  const generatedId = str(req.data?.generatedId, "Material", 100);
+  const week = Math.min(16, Math.max(1, Number(req.data?.week) || 1));
+  const group = await db.doc(`groups/${groupId}`).get();
+  if (group.get("ownerId") !== uid) throw new HttpsError("permission-denied", "Only the group owner can share materials.");
+  const generated = await db.doc(`users/${uid}/generated/${generatedId}`).get();
+  if (!generated.exists) throw new HttpsError("not-found", "That material no longer exists.");
+
+  // A copy lives in the group so members can open it (and it survives if the owner deletes theirs).
+  await db.doc(`groups/${groupId}/shared/${generatedId}`).set(generated.data()!);
+  await db.collection(`groups/${groupId}/materials`).add({
+    name: generated.get("title"), kind: "other", week, storagePath: "",
+    sizeBytes: 0, uploadedBy: uid, createdAt: FieldValue.serverTimestamp(), generatedId,
+  });
+  return { ok: true };
+});

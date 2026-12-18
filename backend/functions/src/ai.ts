@@ -45,6 +45,10 @@ async function materialBlocks(uid: string, materialIds: string[]): Promise<{ blo
     const snap = await db.doc(`users/${uid}/materials/${id}`).get();
     if (!snap.exists) throw new HttpsError("not-found", "One of the selected files no longer exists.");
     const { name, storagePath, contentType, kind } = snap.data()!;
+    // The app writes storagePath, so make sure it points to this user's own folder.
+    if (typeof storagePath !== "string" || !storagePath.startsWith(`users/${uid}/`)) {
+      throw new HttpsError("permission-denied", "You can only use your own files.");
+    }
     const [data] = await bucket().file(storagePath).download();
     total += data.length;
     if (total > MAX_SOURCE_BYTES) throw new HttpsError("invalid-argument", "The selected files are too large together. Pick fewer files.");
@@ -224,7 +228,6 @@ export const generateStudyMaterial = onCall(
 // Callable: chatWithAssistant
 // ---------------------------------------------------------------------------
 
-<<<<<<< HEAD
 const CHAT_SYSTEM = `You are Study Nova AI, a friendly tutor inside a study app for university students.
 When the student has attached course files, answer from those files first and say which file the answer comes from.
 If the files don't contain the answer, say so briefly, then answer from general knowledge and make clear it isn't from their material.
@@ -311,5 +314,3 @@ export const deleteChat = onCall(async (req) => {
   await db.recursiveDelete(db.doc(`users/${uid}/chats/${chatId}`));
   return { ok: true };
 });
-=======
->>>>>>> origin/main
