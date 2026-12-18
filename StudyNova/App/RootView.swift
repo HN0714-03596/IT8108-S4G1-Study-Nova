@@ -35,8 +35,8 @@ struct RootView: View {
             ProgressView("Loading…")
         case .signedOut:
             WelcomeView()
-            //temp test line
-            //ForgotPasswordView()
+        case .guest:
+            GuestHomeView()
         case .signedIn:
             MainTabView()
         }

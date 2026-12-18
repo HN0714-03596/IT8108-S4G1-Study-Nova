@@ -17,6 +17,7 @@ protocol AuthServicing: Sendable {
     func verifyCode(email: String, code: String, purpose: CodePurpose) async throws -> String
     func register(email: String, password: String, name: String, phone: String, token: String) async throws
     func resetPassword(email: String, token: String, newPassword: String) async throws
+    func signInAsGuest() async throws
     func signOut() throws
 }
 
@@ -64,6 +65,12 @@ struct AuthService: AuthServicing {
     func resetPassword(email: String, token: String, newPassword: String) async throws {
         struct Req: Codable { let email: String; let token: String; let newPassword: String }
         _ = try await CloudFunctions.call("resetPasswordWithCode", Req(email: email.trimmed.lowercased(), token: token, newPassword: newPassword), as: OKResponse.self)
+    }
+
+    /// Guests (design doc: "join a group quiz using the QR code, not required
+    /// to have an account") get an anonymous Firebase user.
+    func signInAsGuest() async throws {
+        try await auth.signInAnonymously()
     }
 
     func signOut() throws { try auth.signOut() }

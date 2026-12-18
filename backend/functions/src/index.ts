@@ -17,3 +17,5 @@ export { chatWithAssistant, deleteChat } from "./ai";
 export { createGroup, joinGroup } from "./groups";
 // Sprint 12: group page actions
 export { leaveGroup, removeMember, deleteGroup, shareGenerated } from "./groups";
+// Sprint 14: live group quiz
+export { hostLiveQuiz, joinLiveQuiz, controlLiveQuiz, submitLiveAnswer } from "./live";

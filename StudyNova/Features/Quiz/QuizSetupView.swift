@@ -40,6 +40,10 @@ struct QuizSetupView: View {
                     Text(quiz.title).font(.title2.bold())
                     Text("From \(quiz.sourceNames.joined(separator: ", "))").font(.footnote).foregroundStyle(.secondary)
                 }
+                Picker("Mode", selection: $mode) {
+                    ForEach(QuizMode.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
             }
 
             Section("Settings") {
@@ -58,13 +62,20 @@ struct QuizSetupView: View {
                 }
             }
 
+            if mode == .group {
+                Section {
+                    Label("Starting creates a room with a 6-digit code and QR code. Classmates, and guests without an account, can join before you begin.",
+                          systemImage: "person.3.sequence.fill")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
         }
         .navigationTitle("Quiz Setup")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(title: mode == .individual ? "Start Quiz" : "Create Room",
                           systemImage: "play.fill", isLoading: isHosting) {
-                startIndividual = true
+                if mode == .individual { startIndividual = true } else { Task { await host() } }
             }
             .disabled(available == 0)
             .padding(Spacing.m)
@@ -73,6 +84,19 @@ struct QuizSetupView: View {
         .navigationDestination(isPresented: $startIndividual) {
             TakeQuizView(quiz: quiz, questionCount: questionCount, totalSeconds: totalMinutes * 60, shuffle: shuffle)
         }
+        .navigationDestination(item: $liveSessionId) { LiveQuizContainer(sessionId: $0) }
         .errorAlert($errorMessage)
+    }
+
+    private func host() async {
+        isHosting = true
+        defer { isHosting = false }
+        do {
+            let result = try await QuizService().hostLiveQuiz(.init(quizId: quiz.id ?? "", questionCount: questionCount,
+                                                                     secondsPerQuestion: secondsPerQuestion, groupId: nil))
+            liveSessionId = result.sessionId
+        } catch {
+            errorMessage = error.localizedDescription
+        }
     }
 }
