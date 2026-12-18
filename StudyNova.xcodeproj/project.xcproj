@@ -89,7 +89,7 @@
               ],
             }, {
               "kind": "group",
-              "path": "Home ",
+              "path": "Home",
               "children": [
                 { "path": "MainTabView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "SignedInView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
