@@ -49,6 +49,7 @@
               "kind": "group",
               "path": "Quiz",
               "children": [
+                { "path": "LiveQuizView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "QuizSetupView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "QuizzesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "TakeQuizView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -85,6 +86,7 @@
               "kind": "group",
               "path": "Auth",
               "children": [
+                { "path": "GuestJoinView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "ForgotPasswordView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "LoginView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "WelcomeView.swift", "target-membership": [ "StudyNova/compile-sources" ] },

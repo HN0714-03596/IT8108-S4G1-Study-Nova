@@ -10,7 +10,7 @@
 import SwiftUI
 
 enum AuthRoute: Hashable {
-    case register, login, forgotPassword
+    case register, login, forgotPassword, guestJoin
 }
 
 struct WelcomeView: View {
@@ -34,6 +34,9 @@ struct WelcomeView: View {
                 VStack(spacing: Spacing.m) {
                     PrimaryButton(title: "Create Account") { path.append(.register) }
                     SecondaryButton(title: "Log In") { path.append(.login) }
+                    Button("Join a live quiz as a guest") { path.append(.guestJoin) }
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: Spacing.minTap)
                 }
                 Text("By continuing you agree to the Terms of Service and Privacy Policy.")
                     .font(.caption)
@@ -47,6 +50,7 @@ struct WelcomeView: View {
                 case .register: RegisterFlowView()
                 case .login: LoginView(path: $path)
                 case .forgotPassword: ForgotPasswordView()
+                case .guestJoin: GuestJoinView()
                 }
             }
         }

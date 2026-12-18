@@ -16,13 +16,17 @@ import FirebaseFirestore
 @MainActor
 @Observable
 final class SessionStore {
-    enum State: Equatable { case loading, signedOut, signedIn }
+    enum State: Equatable { case loading, signedOut, guest, signedIn }
 
     private(set) var state: State = .loading
     private(set) var user: AppUser?
+    /// Name a guest typed before joining a live quiz.
+    var guestName: String = ""
+    /// Live-quiz code a guest scanned / typed before signing in anonymously.
+    var pendingJoinCode: String?
 
     var uid: String? { Auth.auth().currentUser?.uid }
-    var role: UserRole { user?.role ?? .student }
+    var role: UserRole { state == .guest ? .guest : (user?.role ?? .student) }
 
     private var authHandle: AuthStateDidChangeListenerHandle?
     private var profileListener: ListenerRegistration?
@@ -42,6 +46,11 @@ final class SessionStore {
         guard let firebaseUser else {
             user = nil
             state = .signedOut
+            return
+        }
+        if firebaseUser.isAnonymous {
+            user = nil
+            state = .guest
             return
         }
         // Keep the profile live so edits made on another device appear here.
@@ -84,5 +93,7 @@ final class SessionStore {
 
     func signOut() {
         try? Auth.auth().signOut()
+        guestName = ""
+        pendingJoinCode = nil
     }
 }
