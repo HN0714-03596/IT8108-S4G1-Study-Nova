@@ -75,6 +75,17 @@ struct AuthService: AuthServicing {
 
     func signOut() throws { try auth.signOut() }
 
+    func changePassword(current: String, new: String) async throws {
+        guard let user = auth.currentUser, let email = user.email else { return }
+        let credential = EmailAuthProvider.credential(withEmail: email, password: current)
+        do {
+            try await user.reauthenticate(with: credential)
+            try await user.updatePassword(to: new)
+        } catch {
+            throw Self.friendly(error)
+        }
+    }
+
     /// Maps Firebase Auth error codes to the messages shown in the design.
     static func friendly(_ error: Error) -> AppError {
         let code = AuthErrorCode(rawValue: (error as NSError).code)

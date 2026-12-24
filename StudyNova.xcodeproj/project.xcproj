@@ -47,8 +47,24 @@
           "children": [
             {
               "kind": "group",
+              "path": "Planner",
+              "children": [
+                { "path": "EventEditorView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "PlannerView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Profile",
+              "children": [
+                { "path": "EditProfileView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "ProfileView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "AchievementsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
               "path": "Quiz",
               "children": [
+                { "path": "QuizHistoryView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "LiveQuizView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "QuizSetupView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "QuizzesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -115,6 +131,7 @@
           "kind": "group",
           "path": "Models",
           "children": [
+            { "path": "PlannerModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SocialModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "StudyModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AppUser.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -123,6 +140,8 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "PlannerService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "ReminderService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "QuizService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "GroupService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AIService.swift", "target-membership": [ "StudyNova/compile-sources" ] },

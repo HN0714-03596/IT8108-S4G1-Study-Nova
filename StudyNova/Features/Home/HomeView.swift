@@ -13,7 +13,7 @@ import SwiftUI
 internal import FirebaseFirestoreInternal
 
 enum HomeRoute: Hashable {
-    case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated
+    case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated, planner
 }
 
 @MainActor
@@ -22,16 +22,20 @@ final class HomeViewModel {
     var materials: [StudyMaterial] = []
     var generated: [GeneratedMaterial] = []
     var groups: [StudyGroup] = []
+    var events: [StudyEvent] = []
     var errorMessage: String?
 
     func listen() async {
-        // Three live queries running side by side; each ends when the view goes away.
+        // Four live queries running side by side; each ends when the view goes away.
         await withTaskGroup(of: Void.self) { group in
             group.addTask { await self.listenMaterials() }
             group.addTask { await self.listenGenerated() }
             group.addTask { await self.listenGroups() }
+            group.addTask { await self.listenEvents() }
         }
     }
+
+    var nextEvents: [StudyEvent] { Array(PlannerCalendar.upcoming(events).prefix(3)) }
 
     // Reads Firestore directly (FS.listen) so Home works on its own,
     // before the upload and group services exist.
@@ -53,6 +57,14 @@ final class HomeViewModel {
             for try await items in FS.listen(query, as: StudyGroup.self) { groups = items }
         } catch { errorMessage = error.localizedDescription }
     }
+    private func listenEvents() async {
+        do {
+            for try await items in try PlannerService().eventsStream() {
+                events = items
+                await ReminderService.sync(items)
+            }
+        } catch { errorMessage = error.localizedDescription }
+    }
 }
 
 struct HomeView: View {
@@ -72,6 +84,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: Spacing.l) {
                     header
                     quickActions
+                    plannerSection
                     uploadedSection
                     generatedSection
                     groupsSection
@@ -91,6 +104,7 @@ struct HomeView: View {
                 case .generate(let ids): GenerateView(preselected: Set(ids))
                 case .generated(let item): GeneratedMaterialView(item: item)
                 case .allGenerated: GeneratedListView(items: vm.generated)
+                case .planner: PlannerView()
                 }
             }
             .task { await vm.listen() }
@@ -123,6 +137,23 @@ struct HomeView: View {
             }
             QuickActionCard(title: "Generate", subtitle: "Summaries & quizzes", icon: "wand.and.stars", color: .novaAccent) {
                 path.append(.generate([]))
+            }
+        }
+    }
+
+    private var plannerSection: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            SectionHeader(title: "Up Next", actionTitle: "Open planner") { path.append(.planner) }
+            if vm.nextEvents.isEmpty {
+                Button { path.append(.planner) } label: {
+                    EmptyRow(text: "Plan your exams and study sessions, and get reminders.", icon: "calendar.badge.plus")
+                }
+                .buttonStyle(.plain)
+            } else {
+                ForEach(vm.nextEvents) { event in
+                    Button { path.append(.planner) } label: { NextEventCard(event: event) }
+                        .buttonStyle(.plain)
+                }
             }
         }
     }
@@ -235,6 +266,28 @@ struct EmptyRow: View {
         NovaCard {
             Label(text, systemImage: icon).font(.subheadline).foregroundStyle(.secondary)
         }
+    }
+}
+
+struct NextEventCard: View {
+    let event: StudyEvent
+    var body: some View {
+        HStack(spacing: Spacing.m) {
+            Image(systemName: event.kind.icon).font(.title3).foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(event.kind.color.gradient, in: .rect(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(event.title).font(.headline).lineLimit(1)
+                Text(event.startsAt.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).hour().minute()))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(event.startsAt.formatted(.relative(presentation: .named)))
+                .font(.caption.weight(.semibold)).foregroundStyle(event.kind.color)
+        }
+        .padding(Spacing.m)
+        .background(Color.novaCard, in: .rect(cornerRadius: 16))
+        .accessibilityElement(children: .combine)
     }
 }
 

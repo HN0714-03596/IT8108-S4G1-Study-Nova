@@ -45,6 +45,15 @@ service cloud.firestore {
           && request.resource.data.correct is int
           && request.resource.data.correct <= request.resource.data.total;
       }
+      // Sprint 17: study planner
+      match /events/{id} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() <= 120
+          && request.resource.data.startsAt is timestamp;
+      }
     }
 
     // Name, role and trophies only, so classmates can view each other.
