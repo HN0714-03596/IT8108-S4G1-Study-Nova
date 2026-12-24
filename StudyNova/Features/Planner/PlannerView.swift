@@ -60,6 +60,7 @@ struct PlannerView: View {
     @State private var vm = PlannerViewModel()
     @State private var showNew = false
     @State private var editing: StudyEvent?
+    @State private var focusEvent: StudyEvent?
 
     var body: some View {
         List {
@@ -89,8 +90,13 @@ struct PlannerView: View {
         }
         .sheet(isPresented: $showNew) { EventEditorView(day: vm.selectedDay) }
         .sheet(item: $editing) { EventEditorView(event: $0) }
+        .navigationDestination(item: $focusEvent) { FocusTimerView(course: $0.course.isEmpty ? $0.title : $0.course) }
         .task { await vm.listen() }
         .errorAlert($vm.errorMessage)
+    }
+
+    private func focusButton(_ event: StudyEvent) -> some View {
+        Button("Start Focus", systemImage: "timer") { focusEvent = event }.tint(Color.novaSuccess)
     }
 
     private func row(_ event: StudyEvent, showsDate: Bool) -> some View {
@@ -100,6 +106,14 @@ struct PlannerView: View {
             editing = event
         }
         .swipeActions {
+            Button("Delete", systemImage: "trash", role: .destructive) { Task { await vm.delete(event) } }
+        }
+        .swipeActions(edge: .leading) {
+            if event.kind == .study && !event.isDone { focusButton(event) }
+        }
+        .contextMenu {
+            if event.kind == .study && !event.isDone { focusButton(event) }
+            Button("Edit", systemImage: "pencil") { editing = event }
             Button("Delete", systemImage: "trash", role: .destructive) { Task { await vm.delete(event) } }
         }
     }

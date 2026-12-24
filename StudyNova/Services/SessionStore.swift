@@ -48,6 +48,7 @@ final class SessionStore {
             state = .signedOut
             // The next user of this device shouldn't get these reminders.
             ReminderService.cancelAll()
+            FocusTimer.shared.reset()
             return
         }
         if firebaseUser.isAnonymous {
