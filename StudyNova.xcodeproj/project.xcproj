@@ -47,6 +47,14 @@
           "children": [
             {
               "kind": "group",
+              "path": "Focus",
+              "children": [
+                { "path": "FocusStatsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "FocusTimer.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "FocusTimerView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
               "path": "Planner",
               "children": [
                 { "path": "EventEditorView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -131,6 +139,7 @@
           "kind": "group",
           "path": "Models",
           "children": [
+            { "path": "FocusModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "PlannerModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SocialModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "StudyModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -140,6 +149,7 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "FocusService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "PlannerService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "ReminderService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "QuizService.swift", "target-membership": [ "StudyNova/compile-sources" ] },

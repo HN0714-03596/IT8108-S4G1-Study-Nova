@@ -54,6 +54,15 @@ service cloud.firestore {
           && request.resource.data.title.size() <= 120
           && request.resource.data.startsAt is timestamp;
       }
+      // Sprint 18: focus timer. Sessions can be added or removed, not edited.
+      match /focusSessions/{id} {
+        allow read, delete: if isSelf(uid);
+        allow create: if isSelf(uid)
+          && request.resource.data.minutes is int
+          && request.resource.data.minutes > 0
+          && request.resource.data.minutes <= 90
+          && request.resource.data.endedAt is timestamp;
+      }
     }
 
     // Name, role and trophies only, so classmates can view each other.

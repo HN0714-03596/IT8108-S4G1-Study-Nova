@@ -13,7 +13,7 @@ import SwiftUI
 internal import FirebaseFirestoreInternal
 
 enum HomeRoute: Hashable {
-    case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated, planner
+    case upload, generate([String]), generated(GeneratedMaterial), material(StudyMaterial), allMaterials, allGenerated, planner, focus
 }
 
 @MainActor
@@ -105,9 +105,12 @@ struct HomeView: View {
                 case .generated(let item): GeneratedMaterialView(item: item)
                 case .allGenerated: GeneratedListView(items: vm.generated)
                 case .planner: PlannerView()
+                case .focus: FocusTimerView(course: nil)
                 }
             }
             .task { await vm.listen() }
+            // Finishes a focus session that ended while the app was closed.
+            .onAppear { FocusTimer.shared.refresh() }
             .errorAlert($vm.errorMessage)
         }
     }
@@ -130,13 +133,27 @@ struct HomeView: View {
         .accessibilityElement(children: .combine)
     }
 
+    private var focusSubtitle: String {
+        switch FocusTimer.shared.state.status {
+        case .idle: "Study timer"
+        case .running: "Timer running"
+        case .paused: "Timer paused"
+        }
+    }
+
     private var quickActions: some View {
-        HStack(spacing: Spacing.m) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: Spacing.m), GridItem(.flexible())], spacing: Spacing.m) {
             QuickActionCard(title: "Upload File", subtitle: "PDF, slides, docs", icon: "arrow.up.doc.fill", color: .novaPrimary) {
                 path.append(.upload)
             }
             QuickActionCard(title: "Generate", subtitle: "Summaries & quizzes", icon: "wand.and.stars", color: .novaAccent) {
                 path.append(.generate([]))
+            }
+            QuickActionCard(title: "Focus", subtitle: focusSubtitle, icon: "timer", color: .novaSuccess) {
+                path.append(.focus)
+            }
+            QuickActionCard(title: "Planner", subtitle: "Exams & reminders", icon: "calendar", color: .novaWarning) {
+                path.append(.planner)
             }
         }
     }

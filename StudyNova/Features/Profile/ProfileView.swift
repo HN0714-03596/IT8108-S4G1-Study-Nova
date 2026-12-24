@@ -37,6 +37,7 @@ struct ProfileView: View {
                 Section("Account") {
                     NavigationLink { EditProfileView() } label: { Label("Edit Profile", systemImage: "person.text.rectangle") }
                     NavigationLink { QuizHistoryView() } label: { Label("Quiz History", systemImage: "chart.bar.xaxis") }
+                    NavigationLink { FocusStatsView() } label: { Label("Study Time", systemImage: "timer") }
                     NavigationLink { AchievementsView() } label: { Label("Achievements", systemImage: "trophy") }
                 }
 
