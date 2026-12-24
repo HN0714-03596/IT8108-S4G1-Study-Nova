@@ -9,6 +9,7 @@
 
 import SwiftUI
 import FirebaseCore
+import UserNotifications
 
 @main
 struct StudyNovaApp: App {
@@ -32,6 +33,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         FirebaseApp.configure()
+        // Sprint 17: show planner reminders even while the app is open.
+        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared
         return true
     }
 }

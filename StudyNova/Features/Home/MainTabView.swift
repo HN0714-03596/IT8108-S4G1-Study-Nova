@@ -32,9 +32,8 @@ struct MainTabView: View {
             Tab("Quizzes", systemImage: "checklist", value: AppTab.quizzes) {
                 QuizzesView()
             }
-            // Simple account screen until the full Profile arrives in Sprint 16.
-            Tab("Account", systemImage: "person.crop.circle.fill", value: AppTab.profile) {
-                SignedInView()
+            Tab("Profile", systemImage: "person.crop.circle.fill", value: AppTab.profile) {
+                ProfileView()
             }
         }
         .tabViewStyle(.sidebarAdaptable)

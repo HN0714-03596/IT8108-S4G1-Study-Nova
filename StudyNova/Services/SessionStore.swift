@@ -46,6 +46,8 @@ final class SessionStore {
         guard let firebaseUser else {
             user = nil
             state = .signedOut
+            // The next user of this device shouldn't get these reminders.
+            ReminderService.cancelAll()
             return
         }
         if firebaseUser.isAnonymous {
