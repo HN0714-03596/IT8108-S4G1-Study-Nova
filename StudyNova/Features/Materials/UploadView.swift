@@ -3,8 +3,9 @@
 //  StudyNova
 //
 //  Upload Files (design doc Feature 5): pick one or more files (Files app)
-//  or photos, remove any with its X button, then "Save" (upload only) or
-//  "Generate" (upload, then go straight to the Generate screen).
+//  or photos, or scan paper notes (Sprint 19), remove any with its X
+//  button, then "Save" (upload only) or "Generate" (upload, then go
+//  straight to the Generate screen).
 //  Shows per-file upload progress.
 //  Sprint 6 (uploads)
 //
@@ -72,6 +73,7 @@ struct UploadView: View {
     var onGenerate: (([String]) -> Void)? = nil
     @State private var vm = UploadViewModel()
     @State private var showFileImporter = false
+    @State private var showScanner = false
     @State private var photoItems: [PhotosPickerItem] = []
     @State private var goGenerate = false
     @Environment(\.dismiss) private var dismiss
@@ -93,6 +95,8 @@ struct UploadView: View {
 
                 HStack {
                     Button("Files", systemImage: "folder") { showFileImporter = true }
+                    Spacer()
+                    Button("Scan", systemImage: "doc.viewfinder") { showScanner = true }
                     Spacer()
                     PhotosPicker(selection: $photoItems, maxSelectionCount: 10, matching: .images) {
                         Label("Photos", systemImage: "photo.on.rectangle")
@@ -148,6 +152,9 @@ struct UploadView: View {
         .fileImporter(isPresented: $showFileImporter, allowedContentTypes: UploadViewModel.allowedTypes,
                       allowsMultipleSelection: true) { result in
             if case .success(let urls) = result { vm.add(urls: urls) }
+        }
+        .fullScreenCover(isPresented: $showScanner) {
+            ScanView { file in vm.picked.append(file) }
         }
         .onChange(of: photoItems) { _, items in
             Task { await vm.add(photos: items); photoItems = [] }
