@@ -6,7 +6,7 @@
 //  grouped by week with a week filter. Faculty use the options menu to
 //  share materials, show the join code/QR, view members, edit or delete
 //  the group. Students can view materials, see members and leave.
-//  Sprint 12 (group page + members)
+//  Sprint 12 (group page + members), Sprint 20 (assignments link)
 //
 
 import SwiftUI
@@ -87,6 +87,11 @@ struct GroupDetailView: View {
                         MembersView(groupId: vm.groupId, canManage: isOwner)
                     } label: {
                         Label("Members", systemImage: "person.2")
+                    }
+                    NavigationLink {
+                        AssignmentsView(groupId: vm.groupId, courseCode: group.courseCode, isOwner: isOwner)
+                    } label: {
+                        Label("Assignments", systemImage: "list.clipboard")
                     }
                     if isOwner {
                         Button { showCode = true } label: { Label("Show join code & QR", systemImage: "qrcode") }

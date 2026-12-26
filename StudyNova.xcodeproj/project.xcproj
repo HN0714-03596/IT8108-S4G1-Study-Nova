@@ -82,6 +82,8 @@
               "kind": "group",
               "path": "Groups",
               "children": [
+                { "path": "AssignmentDetailView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "AssignmentsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "GroupDetailView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "MembersView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "QRCode.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -104,6 +106,7 @@
                 { "path": "GenerateView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "ManageFilesView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "MaterialPreviewView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+                { "path": "ScanView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "UploadView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
               ],
             }, {
@@ -139,6 +142,7 @@
           "kind": "group",
           "path": "Models",
           "children": [
+            { "path": "AssignmentModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "FocusModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "PlannerModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "SocialModels.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -149,7 +153,9 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "AssignmentService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "FocusService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
+            { "path": "ScanService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "PlannerService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "ReminderService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "QuizService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -226,7 +232,7 @@
         "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "StudyNova/Info.plist",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "Study Nova uses the camera to scan group and quiz QR codes.",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Study Nova uses the camera to scan QR codes and your paper notes.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
