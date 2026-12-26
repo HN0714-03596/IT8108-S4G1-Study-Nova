@@ -139,3 +139,38 @@ export const resetPasswordWithCode = onCall(async (req) => {
   await auth.revokeRefreshTokens(user.uid);   // log out other devices
   return { ok: true };
 });
+
+/** Edit Profile, after the user confirmed the emailed PIN. */
+export const updateProfile = onCall(async (req) => {
+  const uid = requireAuth(req);
+  const current = await auth.getUser(uid);
+  const currentEmail = (current.email ?? "").toLowerCase();
+  await consumeToken(req.data?.token, currentEmail, "profile");
+
+  const name = str(req.data?.name, "Name", 80);
+  const phone = str(req.data?.phone, "Phone", 20);
+  const email = parseEmail(req.data?.email);
+  const update: Record<string, unknown> = { name, phone };
+
+  if (email !== currentEmail) {
+    if (await emailExists(email)) throw new HttpsError("already-exists", "That email is already in use.");
+    const role = roleForEmail(email);
+    // The PIN only proves they own the current email, so a new faculty address can't make them faculty.
+    const profile = await db.doc(`users/${uid}`).get();
+    if (role === "faculty" && profile.get("role") !== "faculty") {
+      throw new HttpsError("permission-denied", "That is a faculty email. Register a new account with it instead.");
+    }
+    await auth.updateUser(uid, { email });
+    await auth.setCustomUserClaims(uid, { role });
+    update.email = email;
+    update.role = role;
+  }
+  await auth.updateUser(uid, { displayName: name });
+  await db.doc(`users/${uid}`).update(update);
+  await db.doc(`publicProfiles/${uid}`).set({ name, ...(update.role ? { role: update.role } : {}) }, { merge: true });
+
+  // Keep the name shown in group member lists up to date.
+  const memberships = await db.collectionGroup("members").where("uid", "==", uid).get();
+  await Promise.all(memberships.docs.map((d) => d.ref.update({ name })));
+  return { ok: true };
+});

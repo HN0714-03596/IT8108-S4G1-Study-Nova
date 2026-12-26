@@ -19,3 +19,8 @@ export { createGroup, joinGroup } from "./groups";
 export { leaveGroup, removeMember, deleteGroup, shareGenerated } from "./groups";
 // Sprint 14: live group quiz
 export { hostLiveQuiz, joinLiveQuiz, controlLiveQuiz, submitLiveAnswer } from "./live";
+// Sprint 15: trophies and member stats
+export { onAttemptCreated } from "./account";
+// Sprint 16: profile edits and account deletion
+export { updateProfile } from "./auth";
+export { deleteAccount } from "./account";
