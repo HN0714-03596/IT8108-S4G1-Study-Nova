@@ -24,3 +24,5 @@ export { onAttemptCreated } from "./account";
 // Sprint 16: profile edits and account deletion
 export { updateProfile } from "./auth";
 export { deleteAccount } from "./account";
+// Admin: totals, feedback and turning accounts off or on
+export { adminOverview, adminListUsers, adminListFeedback, adminSetAccount } from "./admin";

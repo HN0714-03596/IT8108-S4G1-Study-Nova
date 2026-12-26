@@ -195,7 +195,11 @@ struct FeedbackView: View {
             Section("Message") {
                 TextField("Tell us more…", text: $message, axis: .vertical).lineLimit(4...10)
             }
-            Section { Toggle("Include device info", isOn: $includeDevice) }
+            Section {
+                Toggle("Include device info", isOn: $includeDevice)
+            } footer: {
+                Text("Your feedback can be read by the app admin. Your name is not shown with it.")
+            }
         }
         .navigationTitle("Send Feedback")
         .safeAreaInset(edge: .bottom) {

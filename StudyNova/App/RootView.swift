@@ -26,6 +26,11 @@ struct RootView: View {
         .animation(.easeInOut(duration: 0.4), value: bootFinished)
         .animation(.easeInOut(duration: 0.3), value: session.state)
         .task { session.start() }
+        .alert("Logged Out", isPresented: Binding(get: { session.notice != nil }, set: { if !$0 { session.notice = nil } })) {
+            Button("OK") {}
+        } message: {
+            Text(session.notice ?? "")
+        }
     }
 
     @ViewBuilder

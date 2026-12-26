@@ -41,6 +41,12 @@ struct ProfileView: View {
                     NavigationLink { AchievementsView() } label: { Label("Achievements", systemImage: "trophy") }
                 }
 
+                if session.role.canUseAdmin {
+                    Section("Admin") {
+                        NavigationLink { AdminView() } label: { Label("Admin", systemImage: "person.badge.key") }
+                    }
+                }
+
                 Section("Preferences") {
                     Picker(selection: $theme) {
                         ForEach(AppTheme.allCases) { Text($0.title).tag($0) }

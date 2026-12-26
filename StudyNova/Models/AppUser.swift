@@ -2,8 +2,8 @@
 //  AppUser.swift
 //  StudyNova
 //
-//  The signed-in user's profile document (users/{uid}) and the three
-//  roles from the design document: Faculty, Student and Guest.
+//  The signed-in user's profile document (users/{uid}) and the roles
+//  from the design document (Faculty, Student and Guest) plus Admin.
 //  Sprint 3 (registration + roles)
 //
 
@@ -11,13 +11,14 @@ import SwiftUI
 import FirebaseFirestore
 
 enum UserRole: String, Codable, CaseIterable {
-    case faculty, student, guest
+    case faculty, student, guest, admin
 
     var title: String {
         switch self {
         case .faculty: "Faculty"
         case .student: "Student"
         case .guest: "Guest"
+        case .admin: "Admin"
         }
     }
 
@@ -26,6 +27,7 @@ enum UserRole: String, Codable, CaseIterable {
         case .faculty: .novaAccent
         case .student: .novaPrimary
         case .guest: .secondary
+        case .admin: .novaDanger
         }
     }
 
@@ -45,6 +47,8 @@ enum UserRole: String, Codable, CaseIterable {
     var canManageMembers: Bool { self == .faculty }
     var canUseAIChat: Bool { self != .guest }
     var canUploadMaterials: Bool { self != .guest }
+    /// The server checks this too. The role is only set in the Firebase console.
+    var canUseAdmin: Bool { self == .admin }
 }
 
 struct AppUser: Codable, Identifiable, Hashable {
@@ -57,6 +61,8 @@ struct AppUser: Codable, Identifiable, Hashable {
     var streak: Int = 0
     var lastActiveDay: String? = nil
     var trophyIDs: [String] = []
+    /// True when the admin turned the account off.
+    var disabled: Bool? = nil
 
     var firstName: String { name.split(separator: " ").first.map(String.init) ?? name }
 }
