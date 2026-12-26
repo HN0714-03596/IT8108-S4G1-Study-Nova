@@ -154,9 +154,10 @@ export const updateProfile = onCall(async (req) => {
 
   if (email !== currentEmail) {
     if (await emailExists(email)) throw new HttpsError("already-exists", "That email is already in use.");
-    const role = roleForEmail(email);
-    // The PIN only proves they own the current email, so a new faculty address can't make them faculty.
     const profile = await db.doc(`users/${uid}`).get();
+    // An admin stays admin when they change their email.
+    const role = profile.get("role") === "admin" ? "admin" : roleForEmail(email);
+    // The PIN only proves they own the current email, so a new faculty address can't make them faculty.
     if (role === "faculty" && profile.get("role") !== "faculty") {
       throw new HttpsError("permission-denied", "That is a faculty email. Register a new account with it instead.");
     }

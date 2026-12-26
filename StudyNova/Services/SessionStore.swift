@@ -24,6 +24,8 @@ final class SessionStore {
     var guestName: String = ""
     /// Live-quiz code a guest scanned / typed before signing in anonymously.
     var pendingJoinCode: String?
+    /// Why the user was logged out, shown once by RootView.
+    var notice: String?
 
     var uid: String? { Auth.auth().currentUser?.uid }
     var role: UserRole { state == .guest ? .guest : (user?.role ?? .student) }
@@ -62,6 +64,11 @@ final class SessionStore {
                 Task { @MainActor in
                     guard let self else { return }
                     if let snapshot, snapshot.exists, let profile = try? snapshot.data(as: AppUser.self) {
+                        if profile.disabled == true {
+                            self.notice = AuthService.turnedOffMessage
+                            self.signOut()
+                            return
+                        }
                         self.user = profile
                         self.state = .signedIn
                         await self.updateStreakIfNeeded(profile)

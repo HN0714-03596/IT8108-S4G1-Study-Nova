@@ -86,12 +86,16 @@ struct AuthService: AuthServicing {
         }
     }
 
+    static let turnedOffMessage = "This account has been turned off by the admin."
+
     /// Maps Firebase Auth error codes to the messages shown in the design.
     static func friendly(_ error: Error) -> AppError {
         let code = AuthErrorCode(rawValue: (error as NSError).code)
         switch code {
         case .wrongPassword, .invalidCredential, .userNotFound, .invalidEmail:
             return .message("Invalid email or password.")
+        case .userDisabled:
+            return .message(turnedOffMessage)
         case .emailAlreadyInUse:
             return .message("An account with this email already exists.")
         case .weakPassword:

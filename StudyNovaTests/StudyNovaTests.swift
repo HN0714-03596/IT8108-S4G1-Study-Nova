@@ -49,6 +49,9 @@ struct RoleTests {
         #expect(UserRole.faculty.canCreateGroups)
         #expect(!UserRole.student.canCreateGroups)
         #expect(!UserRole.guest.canUseAIChat)
+        #expect(UserRole.admin.canUseAdmin)
+        #expect(!UserRole.faculty.canUseAdmin)
+        #expect(!UserRole.admin.canCreateGroups)
     }
 }
 

@@ -64,6 +64,7 @@
               "kind": "group",
               "path": "Profile",
               "children": [
+                { "path": "AdminView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "EditProfileView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "ProfileView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
                 { "path": "AchievementsView.swift", "target-membership": [ "StudyNova/compile-sources" ] },
@@ -153,6 +154,7 @@
           "kind": "group",
           "path": "Services",
           "children": [
+            { "path": "AdminService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "AssignmentService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "FocusService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
             { "path": "ScanService.swift", "target-membership": [ "StudyNova/compile-sources" ] },
