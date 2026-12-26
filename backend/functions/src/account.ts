@@ -22,6 +22,9 @@ export const deleteAccount = onCall({ timeoutSeconds: 300 }, async (req) => {
     } else {
       await g.ref.update({ memberIds: FieldValue.arrayRemove(uid), memberCount: FieldValue.increment(-1) });
       await g.ref.collection("members").doc(uid).delete();
+      // Sprint 20: also remove what they handed in for the group's assignments.
+      const assignments = await g.ref.collection("assignments").get();
+      await Promise.all(assignments.docs.map((a) => a.ref.collection("submissions").doc(uid).delete()));
     }
   }
   await bucket().deleteFiles({ prefix: `users/${uid}/` });

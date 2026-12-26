@@ -81,6 +81,35 @@ service cloud.firestore {
         allow delete: if isOwner(groupId);
       }
       match /shared/{id} { allow read: if isMember(groupId); }
+
+      // Sprint 20: assignments are written by the group owner. Each student
+      // writes only their own submission, timed by the server's clock, and
+      // only they and the owner can read it.
+      match /assignments/{assignmentId} {
+        function validAssignment() {
+          return request.resource.data.title is string
+            && request.resource.data.title.size() > 0
+            && request.resource.data.title.size() <= 120
+            && request.resource.data.details.size() <= 2000
+            && request.resource.data.dueAt is timestamp;
+        }
+        allow read: if isMember(groupId);
+        allow create: if isOwner(groupId) && validAssignment()
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if isOwner(groupId) && validAssignment()
+          && onlyChanges(['title', 'details', 'dueAt']);
+        allow delete: if isOwner(groupId);
+
+        match /submissions/{memberId} {
+          allow read: if isMember(groupId) && (isSelf(memberId) || isOwner(groupId));
+          allow create, update: if isMember(groupId) && isSelf(memberId)
+            && request.resource.data.keys().hasOnly(['note', 'completedAt'])
+            && request.resource.data.note is string
+            && request.resource.data.note.size() <= 500
+            && request.resource.data.completedAt == request.time;
+          allow delete: if (isMember(groupId) && isSelf(memberId)) || isOwner(groupId);
+        }
+      }
     }
 
     // Live quizzes: readable by anyone signed in (including guests) who
