@@ -32,6 +32,8 @@ struct QuizSetupView: View {
     }
 
     private var available: Int { quiz.questions?.count ?? 0 }
+    /// Only the owner can host a quiz. One shared in a group is individual for members.
+    private var canHost: Bool { quiz.ownerId == (try? FS.uid) }
 
     var body: some View {
         Form {
@@ -40,10 +42,12 @@ struct QuizSetupView: View {
                     Text(quiz.title).font(.title2.bold())
                     Text("From \(quiz.sourceNames.joined(separator: ", "))").font(.footnote).foregroundStyle(.secondary)
                 }
-                Picker("Mode", selection: $mode) {
-                    ForEach(QuizMode.allCases) { Text($0.title).tag($0) }
+                if canHost {
+                    Picker("Mode", selection: $mode) {
+                        ForEach(QuizMode.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
             }
 
             Section("Settings") {

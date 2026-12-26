@@ -107,7 +107,15 @@ struct GroupDetailView: View {
             ForEach(vm.visibleWeeks, id: \.self) { week in
                 Section("Week \(week)") {
                     ForEach(vm.materials(in: week)) { item in
-                        GroupMaterialRow(item: item)
+                        if let generatedId = item.generatedId {
+                            NavigationLink {
+                                SharedMaterialView(groupId: vm.groupId, generatedId: generatedId)
+                            } label: {
+                                GroupMaterialRow(item: item)
+                            }
+                        } else {
+                            GroupMaterialRow(item: item)
+                        }
                     }
                 }
             }
@@ -185,6 +193,32 @@ struct GroupMaterialRow: View {
         }
         .task {
             if item.generatedId == nil { url = try? await MaterialService().downloadURL(for: item.storagePath) }
+        }
+    }
+}
+
+/// Loads a shared summary, flashcard set or quiz and opens it.
+struct SharedMaterialView: View {
+    let groupId: String
+    let generatedId: String
+    @State private var item: GeneratedMaterial?
+    @State private var errorMessage: String?
+
+    var body: some View {
+        Group {
+            if let item {
+                GeneratedMaterialView(item: item)
+            } else if let errorMessage {
+                ContentUnavailableView("Couldn't open this material", systemImage: "exclamationmark.triangle",
+                                       description: Text(errorMessage))
+            } else {
+                ProgressView()
+            }
+        }
+        .task {
+            guard item == nil else { return }
+            do { item = try await GroupService().sharedMaterial(generatedId, in: groupId) }
+            catch { errorMessage = error.localizedDescription }
         }
     }
 }

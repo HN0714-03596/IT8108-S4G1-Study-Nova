@@ -82,6 +82,19 @@ struct GroupService {
         _ = try await CloudFunctions.call("shareGenerated", Req(groupId: groupId, generatedId: generated.id ?? "", week: week), as: OKResponse.self)
     }
 
+    /// Opens the group's copy of a shared summary, flashcard set or quiz.
+    func sharedMaterial(_ generatedId: String, in groupId: String) async throws -> GeneratedMaterial {
+        var item = try await FS.groups.document(groupId).collection("shared").document(generatedId)
+            .getDocument(as: GeneratedMaterial.self)
+        // The copy includes the cards the owner already knows. Members start
+        // fresh, and without an id the owner's own progress isn't overwritten.
+        if item.type == .flashcards {
+            item.knownCardIds = nil
+            item.id = nil
+        }
+        return item
+    }
+
     /// A member's public profile (name, role, quiz stats) - Feature 17.
     func memberProfile(groupId: String, memberId: String) async throws -> GroupMember {
         try await FS.groups.document(groupId).collection("members").document(memberId).getDocument(as: GroupMember.self)
